@@ -1,0 +1,42 @@
+name: Mise à jour des lieux
+
+on:
+  schedule:
+    - cron: '23 4 * * 1' # le lundi matin (heure UTC)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/**', '.github/workflows/lieux.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lieux
+
+jobs:
+  lieux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - name: Installer osmium
+        run: sudo apt-get update && sudo apt-get install -y osmium-tool
+      - name: Télécharger l'extrait d'Alsace (Geofabrik)
+        run: |
+          agent='hop-mulhouse-lieux (https://github.com/${{ github.repository }})'
+          curl -fsSL --retry 3 -A "$agent" -o "$RUNNER_TEMP/index.json" https://download.geofabrik.de/index-v1-nogeom.json
+          url=$(jq -er '.features[].properties | select(.id == "alsace") | .urls.pbf' "$RUNNER_TEMP/index.json")
+          curl -fsSL --retry 3 -A "$agent" -o "$RUNNER_TEMP/alsace.osm.pbf" "$url"
+      - name: Fabriquer la liste
+        run: tools/maj.sh "$RUNNER_TEMP/alsace.osm.pbf" lieux.json
+      - name: Publier
+        run: |
+          if git diff --quiet -- lieux.json; then
+            echo 'Rien de nouveau.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Lieux : mise à jour hebdomadaire' lieux.json
+          git push

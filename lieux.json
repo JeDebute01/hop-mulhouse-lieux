@@ -1,4 +1,4 @@
-{"date":"2026-11-28","box":[47.66,7.07,47.89,7.57],"rows":[
+{"date":"2026-11-29","box":[47.66,7.07,47.89,7.57],"rows":[
 ["node10009502681","shop","Tabac",47.79383,7.323329,"Tabac Le Jackpot","","",""],
 ["node10009594200","bakery","Boulangerie",47.791886,7.338797,"Lidolf","","",""],
 ["node10009595745","food","Boucherie",47.793299,7.323314,"Le Saphir","","",""],
@@ -290,7 +290,7 @@
 ["node11901415826","shop","Institut de beauté",47.748615,7.339439,"NailTime","","",""],
 ["node11901415827","shop","Vêtements",47.748584,7.339378,"Chris Lilou","","",""],
 ["node11901415828","shop","Confiserie",47.748457,7.339243,"Faller","","",""],
-["node11901415830","shop","Librairie",47.748027,7.33628,"Le Liseron","","",""],
+["node11901415830","shop","Librairie",47.748027,7.33628,"Le Liseron","","Ma, Je 10:00-12:00,14:00-18:30 ; Me, Ve 10:00-18:30 ; Sa 10:00-18:00",""],
 ["node11901415832","shop","Agence de voyages",47.744441,7.340409,"Colisée","","",""],
 ["node11901415833","shop","Bijouterie",47.750371,7.340627,"Noélie","","",""],
 ["node11901415834","eat","Restaurant",47.746775,7.333668,"Sabor Argentina","","",""],
